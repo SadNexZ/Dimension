@@ -1,0 +1,6 @@
+build/
+classes/
+*.jar
+*.class
+*.log
+.DS_Store

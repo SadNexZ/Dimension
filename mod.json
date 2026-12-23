@@ -1,0 +1,11 @@
+{
+  "name":"dimension-view",
+  "displayName":"Dimension",
+  "author":"SadNix",
+  "description":"3D visualizer of 2D space",
+  "version":"beta 1.0",
+  "minGameVersion":"160.9",
+  "java":true,
+  "hidden":true,
+  "main":"dimension.Dimension"
+}
