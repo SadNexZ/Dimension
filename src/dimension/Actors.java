@@ -10,7 +10,7 @@ import static mindustry.Vars.tilesize;
 // Colored, oriented solids. Local +X is the nose, +Z is starboard.
 class Actors extends Geometry {
     static final Color hull=Color.valueOf("dfeaf2"), metal=Color.valueOf("526880"),
-        glass=Color.valueOf("172e46"), cyan=Color.valueOf("68faff"), exhaust=Color.valueOf("ffae44");
+        cyan=Color.valueOf("68faff"), exhaust=Color.valueOf("ffae44");
     float x,y,z,c,s,size;
     static float baseHeight(Unit u){
         if(u.type==null)return u.isFlying()?3.68f:.015f;
@@ -66,31 +66,15 @@ class Actors extends Geometry {
             point(corners[j],corners[j+1],corners[j+2],tint.r*k,tint.g*k,tint.b*k);
         }
     }
-    void craft(Color team,boolean pilot,boolean moving,boolean firing){
-        part(.04f,0,0,1.12f,.24f,.47f,.18f,pilot?hull:team);
-        part(.02f,.15f,0,.54f,.16f,.33f,.42f,glass);
-        part(.08f,.24f,0,.31f,.04f,.22f,.38f,pilot?cyan:team);
-        part(-.17f,-.04f,0,.52f,.12f,1.32f,.28f,metal);
-        for(int i=-1;i<=1;i+=2){
-            part(-.21f,0,i*.46f,.6f,.2f,.22f,.64f,team);
-            part(.16f,-.02f,i*.32f,.45f,.1f,.1f,1,glass);
-            if(firing)part(.41f,-.02f,i*.32f,.1f,.09f,.09f,.4f,exhaust);
-            part(-.53f,0,i*.46f,.08f,.14f,.16f,1,cyan);
-            if(moving)part(-.68f,0,i*.46f,.25f,.08f,.04f,3,cyan);
-        }
+    void unitCube(float px,float bottom,float pz,float angle,float span){
+        pose(px,bottom,pz,angle,span);
+        part(0,.5f,0,1,1,1,1,Color.white);
     }
     void unit(Unit u,boolean self){
-        pose(u.x/tilesize,altitude(u),-u.y/tilesize,u.rotation,Mathf.clamp(u.hitSize/tilesize,.83f,3.4f));
-        silhouette(u,self);
-    }
-    void silhouette(Unit u,boolean self){
-        if(u.isFlying()) craft(u.team.color,self,u.vel.len2()>.02f,u.isShooting);
-        else{
-            part(0,0,0,1,.33f,.8f,.85f,u.team.color);
-            part(.07f,.22f,0,.6f,.24f,.55f,.78f,self?cyan:metal);
-            part(.47f,.23f,0,.6f,.1f,.1f,1,hull);
-        }
-        if(self)reticle(u,size);
+        float span=Mathf.clamp(u.hitSize/tilesize,.83f,3.4f);
+        unitCube(u.x/tilesize,baseHeight(u),-u.y/tilesize,u.rotation,span);
+        // Keep the markers outside the cube's corners even at 45 degrees.
+        if(self)reticle(u,span*1.25f);
     }
     void reticle(Unit u,float span){
         float px=u.x/tilesize,pz=-u.y/tilesize;

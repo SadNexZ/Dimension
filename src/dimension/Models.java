@@ -529,11 +529,9 @@ final class Models {
                     if(!moving){motion.begin(camera);moving=true;}
                     float k=Mathf.clamp(payload.size()/(obj.build.block.size*Vars.tilesize),.16f,.66f)*obj.size;
                     float px=obj.x+offset(payload.x()-c.x,obj),pz=obj.z-offset(payload.y()-c.y,obj);
-                    float deck=obj.size*obj.binding.payloadDeck;
-                    if(!units.payload(camera,payload.unit,px,deck+.01f,pz,payload.rotation(),k)){
-                        motion.pose(px,deck+.2f*k,pz,payload.rotation(),k);
-                        motion.silhouette(payload.unit,false);
-                    }
+                    float bottom=obj.size*obj.binding.payloadDeck+.01f,angle=payload.rotation();
+                    if(!units.payload(camera,payload.unit,px,bottom,pz,angle,k))
+                        motion.unitCube(px,bottom,pz,angle,k);
                 }
                 if(obj.binding.belts==null || obj.binding.belts.pipe) continue;
                 if(!moving){motion.begin(camera);moving=true;}
