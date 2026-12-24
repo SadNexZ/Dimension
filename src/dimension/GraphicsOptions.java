@@ -45,8 +45,8 @@ final class GraphicsOptions {
 
     static String modDescription(){
         return tr(
-            "Трёхмерный вид Mindustry с моделями построек и юнитов, радиусами турелей, голограммами, мостами, водой, небом, затмениями, освещением, щитами и рельефом. F7 переключает 3D, F10 меняет камеру, F6 открывает настройки 3D. Зажмите СКМ и крутите колесо для зума.",
-            "Explore Mindustry in 3D with building and unit models, turret ranges, holograms, bridges, animated water, sky, eclipses, lighting, shields and terrain. F7 toggles 3D, F10 cycles cameras and F6 opens 3D settings. Hold the middle button and scroll to zoom.");
+            "Исследуйте Mindustry в 3D. Горячие клавиши: F6 - Настройки, F7 - 2D/3D, F9 - Свободная камера, F10 - Изменить стиль камеры, СКМ - вращение камеры, СКМ + колёсико - zoom",
+            "Explore Mindustry in 3D. Keys: F6 - Options, F7 - 2D/3D, F9 - Freecam, F10 - Switch cam style CMB - rotate cam, CMB + CMB wheel - zoom");
     }
     static void register(){
         var mod=Vars.mods==null?null:Vars.mods.getMod("dimension-view");
