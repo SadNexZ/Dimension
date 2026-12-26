@@ -3,7 +3,7 @@
   "displayName":"Dimension",
   "author":"SadNix",
   "description":"3D visualizer of 2D space",
-  "version":"beta 1.01",
+  "version":"beta 1.02",
   "minGameVersion":"160.9",
   "java":true,
   "hidden":true,
